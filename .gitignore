@@ -1,0 +1,13 @@
+.env
+**/.env
+__pycache__/
+*.py[cod]
+node_b/ssh/*
+!node_b/ssh/.gitkeep
+node_a/ssh/*
+!node_a/ssh/.gitkeep
+
+.DS_Store
+artifacts/
+node_a/results/
+*.log

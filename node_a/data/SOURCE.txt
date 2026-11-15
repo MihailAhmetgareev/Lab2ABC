@@ -1,0 +1,12 @@
+Optical Recognition of Handwritten Digits
+Alpaydin, E. & Kaynak, C. (1998), UCI Machine Learning Repository.
+Source: https://doi.org/10.24432/C50P49
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+digits.npz packages the original optdigits.tra and optdigits.tes as four arrays:
+x_train (3823, 64), y_train (3823,), x_test (1797, 64), y_test (1797,).
+Each feature is a pixel block count from 0 to 16; each label is a digit 0 to 9.
+Values and the original train/test split are unchanged.
+Packaged in advance from the original UCI files using numpy.savez_compressed;
+lab nodes use the supplied dataset without downloading or generating it.

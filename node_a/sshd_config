@@ -1,0 +1,15 @@
+Port 22
+HostKey /var/lib/ssh/ssh_host_ed25519_key
+PermitRootLogin no
+AllowUsers lab
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+UsePAM no
+MaxAuthTries 3
+StrictModes yes
+LogLevel VERBOSE
+Subsystem sftp internal-sftp
