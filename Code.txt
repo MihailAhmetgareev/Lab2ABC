@@ -1,0 +1,1117 @@
+Windows PowerShell
+(C) Корпорация Майкрософт (Microsoft Corporation). Все права защищены.
+
+Попробуйте новую кроссплатформенную оболочку PowerShell (https://aka.ms/pscore6)
+
+PS C:\Users\24102> docker version
+Client:
+ Cloud integration: v1.0.35+desktop.5
+ Version:           24.0.7
+ API version:       1.43
+ Go version:        go1.20.10
+ Git commit:        afdd53b
+ Built:             Thu Oct 26 09:08:44 2023
+ OS/Arch:           windows/amd64
+ Context:           default
+
+Server: Docker Desktop 4.26.1 (131620)
+ Engine:
+  Version:          24.0.7
+  API version:      1.43 (minimum version 1.12)
+  Go version:       go1.20.10
+  Git commit:       311b9ff
+  Built:            Thu Oct 26 09:08:02 2023
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          1.6.25
+  GitCommit:        d8f198a4ed8892c764191ef7b3b06d8a2eeb5c7f
+ runc:
+  Version:          1.1.10
+  GitCommit:        v1.1.10-0-g18a0cb0
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+PS C:\Users\24102> ssh -V
+OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2
+PS C:\Users\24102> docker images
+REPOSITORY                             TAG       IMAGE ID       CREATED        SIZE
+lab2-b                                 latest    5b34094e1a37   6 days ago     448MB
+vsc-volume-bootstrap                   latest    659594713f35   2 months ago   1.04GB
+<none>                                 <none>    3325923accca   2 months ago   1.04GB
+mcr.microsoft.com/devcontainers/base   trixie    8cee2173cfe1   3 months ago   941MB
+alpine                                 3.16.3    bfe296a52501   4 years ago    5.54MB
+PS C:\Users\24102> docker ps -a
+CONTAINER ID   IMAGE                                         COMMAND                  CREATED        STATUS                    PORTS     NAMES
+386fbd0962c1   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago   Exited (255) 6 days ago             pedantic_cohen
+2fbff9fdb4b4   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago   Exited (0) 2 months ago             vibrant_hoover
+533b20d53904   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago   Exited (0) 2 months ago             peaceful_shtern
+PS C:\Users\24102> docker run -d --name node-b -p 2222:22 -p 5051:5051 -v lab-b-app:/app -v lab-b-ssh:/var/lib/ssh lab2-b
+90152a9cc60cb5a7ff64ac093725f7d3b079b17e0a10de32bc67bdc9c0c6b876
+PS C:\Users\24102> docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                                          NAMES
+90152a9cc60c   lab2-b    "/usr/local/bin/star…"   14 seconds ago   Up 13 seconds   0.0.0.0:5051->5051/tcp, 0.0.0.0:2222->22/tcp   node-b
+PS C:\Users\24102> docker ps -a
+CONTAINER ID   IMAGE                                         COMMAND                  CREATED          STATUS                    PORTS                                          NAMES
+90152a9cc60c   lab2-b                                        "/usr/local/bin/star…"   21 seconds ago   Up 19 seconds             0.0.0.0:5051->5051/tcp, 0.0.0.0:2222->22/tcp   node-b
+386fbd0962c1   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago     Exited (255) 6 days ago                                                  pedantic_cohen
+2fbff9fdb4b4   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago     Exited (0) 2 months ago                                                  vibrant_hoover
+533b20d53904   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago     Exited (0) 2 months ago                                                  peaceful_shtern
+PS C:\Users\24102> docker volumels
+docker: 'volumels' is not a docker command.
+See 'docker --help'
+PS C:\Users\24102> docker volume ls
+DRIVER    VOLUME NAME
+local     debian
+local     debian-2
+local     debian-3
+local     lab-b-app
+local     lab-b-ssh
+local     vscode
+PS C:\Users\24102> ipconfig
+
+Настройка протокола IP для Windows
+
+
+Неизвестный адаптер tun0:
+
+   DNS-суффикс подключения . . . . . :
+   Локальный IPv6-адрес канала . . . : fe80::8562:a286:2df5:2bad%79
+   IPv4-адрес. . . . . . . . . . . . : 172.19.0.1
+   Маска подсети . . . . . . . . . . : 255.255.255.252
+   Основной шлюз. . . . . . . . . :
+
+Адаптер Ethernet vEthernet (Default Switch):
+
+   DNS-суффикс подключения . . . . . :
+   Локальный IPv6-адрес канала . . . : fe80::3d7b:35a2:613b:e3f0%65
+   IPv4-адрес. . . . . . . . . . . . : 172.21.0.1
+   Маска подсети . . . . . . . . . . : 255.255.240.0
+   Основной шлюз. . . . . . . . . :
+
+Адаптер Ethernet Ethernet:
+
+   DNS-суффикс подключения . . . . . :
+   Локальный IPv6-адрес канала . . . : fe80::9a0:533c:2cca:59d8%21
+   IPv4-адрес. . . . . . . . . . . . : 192.168.56.1
+   Маска подсети . . . . . . . . . . : 255.255.255.0
+   Основной шлюз. . . . . . . . . :
+
+Неизвестный адаптер OpenVPN TAP-Windows6:
+
+   Состояние среды. . . . . . . . : Среда передачи недоступна.
+   DNS-суффикс подключения . . . . . :
+
+Неизвестный адаптер OpenVPN Data Channel Offload:
+
+   Состояние среды. . . . . . . . : Среда передачи недоступна.
+   DNS-суффикс подключения . . . . . :
+
+Адаптер беспроводной локальной сети Подключение по локальной сети* 9:
+
+   Состояние среды. . . . . . . . : Среда передачи недоступна.
+   DNS-суффикс подключения . . . . . :
+
+Адаптер беспроводной локальной сети Подключение по локальной сети* 10:
+
+   Состояние среды. . . . . . . . : Среда передачи недоступна.
+   DNS-суффикс подключения . . . . . :
+
+Адаптер беспроводной локальной сети Беспроводная сеть:
+
+   DNS-суффикс подключения . . . . . :
+   Локальный IPv6-адрес канала . . . : fe80::4bcf:9f65:ef06:7b6a%16
+   IPv4-адрес. . . . . . . . . . . . : 100.117.47.113
+   Маска подсети . . . . . . . . . . : 255.255.224.0
+   Основной шлюз. . . . . . . . . : 100.117.32.1
+
+Адаптер Ethernet Сетевое подключение Bluetooth:
+
+   Состояние среды. . . . . . . . : Среда передачи недоступна.
+   DNS-суффикс подключения . . . . . :
+
+Адаптер Ethernet vEthernet (WSL):
+
+   DNS-суффикс подключения . . . . . :
+   Локальный IPv6-адрес канала . . . : fe80::bffa:f9bb:b080:1392%83
+   IPv4-адрес. . . . . . . . . . . . : 172.27.224.1
+   Маска подсети . . . . . . . . . . : 255.255.240.0
+   Основной шлюз. . . . . . . . . :
+PS C:\Users\24102> docker logs node-b
+SSH host fingerprint (compare it on the client before accepting):
+256 SHA256:u4Arjqr9fbCNNlJQA5Y/38X1ZfgYxg0Eo51NZRKrYzo root@90152a9cc60c (ED25519)
+SSH login: lab. The container owner must manually install the partner public key in /home/lab/.ssh/authorized_keys and set ownership and permissions.
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+PS C:\Users\24102> Get-ChildItem ~/.ssh
+Get-ChildItem : Не удается найти путь "C:\Users\24102\.ssh", так как он не существует.
+строка:1 знак:1
++ Get-ChildItem ~/.ssh
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\24102\.ssh:String) [Get-ChildItem], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+PS C:\Users\24102> ssh-keygen ed25519 -f "$HOME/.ssh/lab2_ed25519"
+Too many arguments.
+usage: ssh-keygen [-q] [-a rounds] [-b bits] [-C comment] [-f output_keyfile]
+                  [-m format] [-N new_passphrase] [-O option]
+                  [-t dsa | ecdsa | ecdsa-sk | ed25519 | ed25519-sk | rsa]
+                  [-w provider] [-Z cipher]
+       ssh-keygen -p [-a rounds] [-f keyfile] [-m format] [-N new_passphrase]
+                   [-P old_passphrase] [-Z cipher]
+       ssh-keygen -i [-f input_keyfile] [-m key_format]
+       ssh-keygen -e [-f input_keyfile] [-m key_format]
+       ssh-keygen -y [-f input_keyfile]
+       ssh-keygen -c [-a rounds] [-C comment] [-f keyfile] [-P passphrase]
+       ssh-keygen -l [-v] [-E fingerprint_hash] [-f input_keyfile]
+       ssh-keygen -B [-f input_keyfile]
+       ssh-keygen -D pkcs11
+       ssh-keygen -F hostname [-lv] [-f known_hosts_file]
+       ssh-keygen -H [-f known_hosts_file]
+       ssh-keygen -K [-a rounds] [-w provider]
+       ssh-keygen -R hostname [-f known_hosts_file]
+       ssh-keygen -r hostname [-g] [-f input_keyfile]
+       ssh-keygen -M generate [-O option] output_file
+       ssh-keygen -M screen [-f input_file] [-O option] output_file
+       ssh-keygen -I certificate_identity -s ca_key [-hU] [-D pkcs11_provider]
+                  [-n principals] [-O option] [-V validity_interval]
+                  [-z serial_number] file ...
+       ssh-keygen -L [-f input_keyfile]
+       ssh-keygen -A [-a rounds] [-f prefix_path]
+       ssh-keygen -k -f krl_file [-u] [-s ca_public] [-z version_number]
+                  file ...
+       ssh-keygen -Q [-l] -f krl_file [file ...]
+       ssh-keygen -Y find-principals -s signature_file -f allowed_signers_file
+       ssh-keygen -Y match-principals -I signer_identity -f allowed_signers_file
+       ssh-keygen -Y check-novalidate -n namespace -s signature_file
+       ssh-keygen -Y sign -f key_file -n namespace file [-O option] ...
+       ssh-keygen -Y verify -f allowed_signers_file -I signer_identity
+                  -n namespace -s signature_file [-r krl_file] [-O option]
+PS C:\Users\24102> ssh-keygen -t ed25519 -f "$HOME/.ssh/lab2_ed25519"
+Generating public/private ed25519 key pair.
+Created directory 'C:\\Users\\24102/.ssh'.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Passphrases do not match.  Try again.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Passphrases do not match.  Try again.
+Enter passphrase (empty for no passphrase):
+PS C:\Users\24102> shh-keygen -t ed25519 -f "$HOME/.shh/lab2-ed25519" -N '""'
+shh-keygen : Имя "shh-keygen" не распознано как имя командлета, функции, файла сценария или выполняемой программы. Пров
+ерьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ shh-keygen -t ed25519 -f "$HOME/.shh/lab2-ed25519" -N '""'
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (shh-keygen:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\24102> ssh-keygen -t ed25519 -f "$HOME/.ssh/lab2_ed25591" -N '""'
+Generating public/private ed25519 key pair.
+Your identification has been saved in C:\Users\24102/.ssh/lab2_ed25591
+Your public key has been saved in C:\Users\24102/.ssh/lab2_ed25591.pub
+The key fingerprint is:
+SHA256:BxkQGw4tRy7BzLa5YQMQ6g4yzOQxU5QX4uKWQyzheuk 24102@N-DKS-ND-F0DA6B
+The key's randomart image is:
++--[ED25519 256]--+
+|+o.B++*o.        |
+|+.+.B*oo o       |
+|oX +o=+ o        |
+|@ *.*.   .       |
+|=Xo. +  S .      |
+|=+. .    .       |
+| .E              |
+|                 |
+|                 |
++----[SHA256]-----+
+PS C:\Users\24102> Get-Content "$HOME/.shh/lab2_ed25519.pub"
+Get-Content : Не удается найти путь "C:\Users\24102\.shh\lab2_ed25519.pub", так как он не существует.
+строка:1 знак:1
++ Get-Content "$HOME/.shh/lab2_ed25519.pub"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\24102\.shh\lab2_ed25519.pub:String) [Get-Content], ItemNotFoun
+   dException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+PS C:\Users\24102> Get-Contenst "$HOME/.ssh/lab2_ed25519.pub"
+Get-Contenst : Имя "Get-Contenst" не распознано как имя командлета, функции, файла сценария или выполняемой программы.
+Проверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ Get-Contenst "$HOME/.ssh/lab2_ed25519.pub"
++ ~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Get-Contenst:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\24102> Get-Content "$HOME/.ssh/lab2_ed25519.pub"
+Get-Content : Не удается найти путь "C:\Users\24102\.ssh\lab2_ed25519.pub", так как он не существует.
+строка:1 знак:1
++ Get-Content "$HOME/.ssh/lab2_ed25519.pub"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\24102\.ssh\lab2_ed25519.pub:String) [Get-Content], ItemNotFoun
+   dException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+PS C:\Users\24102> Get-ChildItem "$HOME/.ssh"
+
+
+    Каталог: C:\Users\24102\.ssh
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        10.12.2026      2:53            411 lab2_ed25591
+-a----        10.12.2026      2:53            104 lab2_ed25591.pub
+
+
+PS C:\Users\24102> ssh-keygen -t ed25519 -f "$HOME/.ssh/lab2_25519" -N '""'
+Generating public/private ed25519 key pair.
+Your identification has been saved in C:\Users\24102/.ssh/lab2_25519
+Your public key has been saved in C:\Users\24102/.ssh/lab2_25519.pub
+The key fingerprint is:
+SHA256:qKKG3cSEXWXwsySrYvRqpTM/XqqWtDujPvwYSFIU3SU 24102@N-DKS-ND-F0DA6B
+The key's randomart image is:
++--[ED25519 256]--+
+|  oo .E++        |
+| .  . o+         |
+|  .o .. +        |
+| .. o  = o       |
+|...o  o S        |
+|+...+o           |
+|+++B+ .          |
+|.*#+oo           |
+|=**@+.           |
++----[SHA256]-----+
+PS C:\Users\24102> Get-ChildItem "$HOME/.ssh"
+
+
+    Каталог: C:\Users\24102\.ssh
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        10.12.2026      2:58            411 lab2_25519
+-a----        10.12.2026      2:58            104 lab2_25519.pub
+-a----        10.12.2026      2:53            411 lab2_ed25591
+-a----        10.12.2026      2:53            104 lab2_ed25591.pub
+
+
+PS C:\Users\24102> Get-Content "$HOME/.ssh/lab2_ed25519.pub"
+Get-Content : Не удается найти путь "C:\Users\24102\.ssh\lab2_ed25519.pub", так как он не существует.
+строка:1 знак:1
++ Get-Content "$HOME/.ssh/lab2_ed25519.pub"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\24102\.ssh\lab2_ed25519.pub:String) [Get-Content], ItemNotFoun
+   dException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+PS C:\Users\24102> Get-Content "$HOME/.ssh/lab2_ed25519.pub"
+Get-Content : Не удается найти путь "C:\Users\24102\.ssh\lab2_ed25519.pub", так как он не существует.
+строка:1 знак:1
++ Get-Content "$HOME/.ssh/lab2_ed25519.pub"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\24102\.ssh\lab2_ed25519.pub:String) [Get-Content], ItemNotFoun
+   dException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+PS C:\Users\24102> Get-ChildItem "$HOME/.shh" -Filter "*.pub" | Get-Content
+Get-ChildItem : Не удается найти путь "C:\Users\24102\.shh", так как он не существует.
+строка:1 знак:1
++ Get-ChildItem "$HOME/.shh" -Filter "*.pub" | Get-Content
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\24102\.shh:String) [Get-ChildItem], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+PS C:\Users\24102> Get-ChildItem "$HOME/.ssh" -Filter "*.pub" | Get-Content
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILdveUznUtkAgBUCfErk+a7XOgpx8HA6QbITL4VNRVax 24102@N-DKS-ND-F0DA6B
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE6bRViWItbBl7EXYesQ9JSDeUAvWfpUE+4iozJlk4oA 24102@N-DKS-ND-F0DA6B
+PS C:\Users\24102> Remove-Item "$HOME/.shh/lab2_ed25519"
+Remove-Item : Не удается найти путь "C:\Users\24102\.shh\lab2_ed25519", так как он не существует.
+строка:1 знак:1
++ Remove-Item "$HOME/.shh/lab2_ed25519"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\24102\.shh\lab2_ed25519:String) [Remove-Item], ItemNotFoundExc
+   eption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+PS C:\Users\24102> Remove-Item "$HOME/.ssh/lab2_ed25591"
+PS C:\Users\24102> Remove-Item "$HOME/.ssh/lab2_ed25591.pub"
+PS C:\Users\24102> Get_Content "$HOME/.ssh"
+Get_Content : Имя "Get_Content" не распознано как имя командлета, функции, файла сценария или выполняемой программы. Пр
+оверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ Get_Content "$HOME/.ssh"
++ ~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Get_Content:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\24102> Get-Content "$HOME/.ssh"
+Get-Content : Отказано в доступе по пути "C:\Users\24102\.ssh".
+строка:1 знак:1
++ Get-Content "$HOME/.ssh"
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\24102\.ssh:String) [Get-Content], UnauthorizedAccessExceptio
+   n
+    + FullyQualifiedErrorId : GetContentReaderUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetContentCommand
+
+PS C:\Users\24102> Get-ChildItem "$HOME/.ssh"
+
+
+    Каталог: C:\Users\24102\.ssh
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        10.12.2026      2:58            411 lab2_25519
+-a----        10.12.2026      2:58            104 lab2_25519.pub
+
+
+PS C:\Users\24102> Get-Content "$HOME/.ssh/lab2_ed25519.pub"
+Get-Content : Не удается найти путь "C:\Users\24102\.ssh\lab2_ed25519.pub", так как он не существует.
+строка:1 знак:1
++ Get-Content "$HOME/.ssh/lab2_ed25519.pub"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\24102\.ssh\lab2_ed25519.pub:String) [Get-Content], ItemNotFoun
+   dException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+PS C:\Users\24102> Get-ChildItem "$HOME/.ssh" -Filter "*.pub" | Get-Content
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILdveUznUtkAgBUCfErk+a7XOgpx8HA6QbITL4VNRVax 24102@N-DKS-ND-F0DA6B
+PS C:\Users\24102> ^C
+PS C:\Users\24102> docker exec nod-b mkdir -p /home/lab/.ssh
+Error response from daemon: No such container: nod-b
+PS C:\Users\24102> docker exec node-b mkdir -p /home/lab/.ssh
+PS C:\Users\24102> Set-Content -Path "$HOME/partner.pub" -Value "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEYmwk4orgdudZdIcCyYKw3K4xIhy3cI7Zpym54gEqF4 ஢ ⥬@LAPTOP-17CBJPT4" -Encoding ascii
+PS C:\Users\24102> docker cp "$HOME/partner.pub" node-b:/home/lab/.ssh/authorized_keys
+Successfully copied 2.05kB to node-b:/home/lab/.ssh/authorized_keys
+PS C:\Users\24102> docker exec nod-b chown -R lab:lab /home/lab/.ssh
+Error response from daemon: No such container: nod-b
+PS C:\Users\24102> docker exec node-b chown -R lab:lab /home/lab/.ssh
+PS C:\Users\24102> docker exec node-b chmod 700 /home/lab/.ssh
+PS C:\Users\24102> docker exec node-b chmod 600 /home/lab/.ssh/autrhorized_keys
+chmod: cannot access '/home/lab/.ssh/autrhorized_keys': No such file or directory
+PS C:\Users\24102> docker exec node-b chmod 600 /home/lab/.ssh/authorized_keys
+PS C:\Users\24102> ipconfig
+
+Windows IP Configuration
+
+
+Unknown adapter tun0:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::2f35:bd18:cb01:f8d9%79
+   IPv4 Address. . . . . . . . . . . : 172.19.0.1
+   Subnet Mask . . . . . . . . . . . : 255.255.255.252
+   Default Gateway . . . . . . . . . :
+
+Ethernet adapter vEthernet (Default Switch):
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::3d7b:35a2:613b:e3f0%65
+   IPv4 Address. . . . . . . . . . . : 172.21.0.1
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . :
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::9a0:533c:2cca:59d8%21
+   IPv4 Address. . . . . . . . . . . : 192.168.56.1
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . :
+
+Unknown adapter OpenVPN TAP-Windows6:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Unknown adapter OpenVPN Data Channel Offload:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Wireless LAN adapter Подключение по локальной сети* 9:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Wireless LAN adapter Подключение по локальной сети* 10:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Wireless LAN adapter Беспроводная сеть:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::4bcf:9f65:ef06:7b6a%16
+   IPv4 Address. . . . . . . . . . . : 100.117.47.113
+   Subnet Mask . . . . . . . . . . . : 255.255.224.0
+   Default Gateway . . . . . . . . . : 100.117.32.1
+
+Ethernet adapter Сетевое подключение Bluetooth:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Ethernet adapter vEthernet (WSL):
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::bffa:f9bb:b080:1392%83
+   IPv4 Address. . . . . . . . . . . : 172.27.224.1
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . :
+PS C:\Users\24102> ipconfig
+
+Windows IP Configuration
+
+
+Unknown adapter tun0:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::62c9:ec6d:6bed:d14e%79
+   IPv4 Address. . . . . . . . . . . : 172.19.0.1
+   Subnet Mask . . . . . . . . . . . : 255.255.255.252
+   Default Gateway . . . . . . . . . :
+
+Ethernet adapter vEthernet (Default Switch):
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::3d7b:35a2:613b:e3f0%65
+   IPv4 Address. . . . . . . . . . . : 172.21.0.1
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . :
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::9a0:533c:2cca:59d8%21
+   IPv4 Address. . . . . . . . . . . : 192.168.56.1
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . :
+
+Unknown adapter OpenVPN TAP-Windows6:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Unknown adapter OpenVPN Data Channel Offload:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Wireless LAN adapter Подключение по локальной сети* 9:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Wireless LAN adapter Подключение по локальной сети* 10:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Wireless LAN adapter Беспроводная сеть:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::4bcf:9f65:ef06:7b6a%16
+   IPv4 Address. . . . . . . . . . . : 100.117.47.113
+   Subnet Mask . . . . . . . . . . . : 255.255.224.0
+   Default Gateway . . . . . . . . . : 100.117.32.1                                                                                                                                                                                             Ethernet adapter Сетевое подключение Bluetooth:                                                                                                                                                                                                    Media State . . . . . . . . . . . : Media disconnected                                                                  Connection-specific DNS Suffix  . :                                                                                  
+Ethernet adapter vEthernet (WSL):
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::bffa:f9bb:b080:1392%83
+   IPv4 Address. . . . . . . . . . . : 172.27.224.1
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . :
+PS C:\Users\24102> Test-NetConnetcion 100.117.37.8 -Port 2222
+Test-NetConnetcion : Имя "Test-NetConnetcion" не распознано как имя командлета, функции, файла сценария или выполняемой
+ программы. Проверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ Test-NetConnetcion 100.117.37.8 -Port 2222
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Test-NetConnetcion:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\24102> Test-Connection 100.117.37.8 -Port 2222
+Test-Connection : Не удается найти параметр, соответствующий имени параметра "Port".
+строка:1 знак:30
++ Test-Connection 100.117.37.8 -Port 2222
++                              ~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Test-Connection], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.TestConnectionCommand
+
+PS C:\Users\24102> Test-NetConnection 100.117.37.8 -Port 2222
+ПРЕДУПРЕЖДЕНИЕ: TCP connect to (100.117.37.8 : 2222) failed
+
+
+ComputerName           : 100.117.37.8
+RemoteAddress          : 100.117.37.8
+RemotePort             : 2222
+InterfaceAlias         : tun0
+SourceAddress          : 172.19.0.1
+PingSucceeded          : True
+PingReplyDetails (RTT) : 0 ms
+TcpTestSucceeded       : False
+
+
+
+PS C:\Users\24102>
+PS C:\Users\24102> docker logs node-b
+SSH host fingerprint (compare it on the client before accepting):
+256 SHA256:u4Arjqr9fbCNNlJQA5Y/38X1ZfgYxg0Eo51NZRKrYzo root@90152a9cc60c (ED25519)
+SSH login: lab. The container owner must manually install the partner public key in /home/lab/.ssh/authorized_keys and set ownership and permissions.
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+PS C:\Users\24102> ^C
+PS C:\Users\24102> ssh -i "$HOME/.ssh/lab2_25519" -p 2222 lab@100.117.37.8
+Connection closed by 100.117.37.8 port 2222
+PS C:\Users\24102> ssh -v -i "$HOME/.ssh/lab2_25519" -p 2222 lab@100.117.37.8
+OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2
+debug1: Connecting to 100.117.37.8 [100.117.37.8] port 2222.
+debug1: Connection established.
+debug1: identity file C:\\Users\\24102/.ssh/lab2_25519 type 3
+debug1: identity file C:\\Users\\24102/.ssh/lab2_25519-cert type -1
+debug1: Local version string SSH-2.0-OpenSSH_for_Windows_9.5
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 100.117.37.8 port 2222                                                                             PS C:\Users\24102> ssh -v -i "$HOME/.ssh/lab2_25519" -p 2222 lab@100.117.37.8                                           OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2                                                                               debug1: Connecting to 100.117.37.8 [100.117.37.8] port 2222.                                                            debug1: Connection established.                                                                                         debug1: identity file C:\\Users\\24102/.ssh/lab2_25519 type 3                                                           debug1: identity file C:\\Users\\24102/.ssh/lab2_25519-cert type -1                                                     debug1: Local version string SSH-2.0-OpenSSH_for_Windows_9.5                                                            kex_exchange_identification: Connection closed by remote host                                                           Connection closed by 100.117.37.8 port 2222                                                                             PS C:\Users\24102> ssh -v -i "$HOME/.ssh/lab2_25519" -p 2222 lab@100.117.37.8                                           OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2                                                                               debug1: Connecting to 100.117.37.8 [100.117.37.8] port 2222.                                                            debug1: connect to address 100.117.37.8 port 2222: Connection timed out                                                 ssh: connect to host 100.117.37.8 port 2222: Connection timed out                                                       PS C:\Users\24102>                                                                                                      PS C:\Users\24102> ping 100.117.37.8                                                                                                                                                                                                            Pinging 100.117.37.8 with 32 bytes of data:                                                                             Reply from 100.117.37.8: bytes=32 time<1ms TTL=64                                                                       Reply from 100.117.37.8: bytes=32 time<1ms TTL=64                                                                       Reply from 100.117.37.8: bytes=32 time<1ms TTL=64
+Reply from 100.117.37.8: bytes=32 time<1ms TTL=64
+
+Ping statistics for 100.117.37.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+PS C:\Users\24102> ssh -v -i "$HOME/.ssh/lab2_25519" -p 2222 lab@100.117.37.8
+OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2
+debug1: Connecting to 100.117.37.8 [100.117.37.8] port 2222.
+debug1: connect to address 100.117.37.8 port 2222: Connection timed out
+ssh: connect to host 100.117.37.8 port 2222: Connection timed out
+PS C:\Users\24102>
+PS C:\Users\24102> Test-NetConnection IP_ -Port 2222
+ПРЕДУПРЕЖДЕНИЕ: Name resolution of IP_ПАРТНЕРА failed
+
+
+ComputerName   : IP_ПАРТНЕРА
+RemoteAddress  :
+InterfaceAlias :
+SourceAddress  :
+PingSucceeded  : False
+
+
+
+PS C:\Users\24102> Test-NetConnection 100.117.37.8 -Port 2222
+ПРЕДУПРЕЖДЕНИЕ: TCP connect to (100.117.37.8 : 2222) failed
+ПРЕДУПРЕЖДЕНИЕ: Ping to 100.117.37.8 failed with status: DestinationHostUnreachable
+
+
+ComputerName           : 100.117.37.8
+RemoteAddress          : 100.117.37.8
+RemotePort             : 2222
+InterfaceAlias         : Беспроводная сеть
+SourceAddress          : 100.117.47.113
+PingSucceeded          : False
+PingReplyDetails (RTT) : 0 ms
+TcpTestSucceeded       : False
+
+
+
+PS C:\Users\24102> arp -a
+
+Interface: 100.117.47.113 --- 0x10
+  Internet Address      Physical Address      Type
+  100.117.32.1          00-00-5e-00-01-23     dynamic
+  100.117.32.2          a8-f9-4b-ad-7c-80     dynamic
+  100.117.63.255        ff-ff-ff-ff-ff-ff     static
+  224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  224.0.0.252           01-00-5e-00-00-fc     static
+  239.192.152.143       01-00-5e-40-98-8f     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+  255.255.255.255       ff-ff-ff-ff-ff-ff     static
+
+Interface: 192.168.56.1 --- 0x15
+  Internet Address      Physical Address      Type
+  192.168.56.255        ff-ff-ff-ff-ff-ff     static
+  224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  224.0.0.252           01-00-5e-00-00-fc     static
+  239.192.152.143       01-00-5e-40-98-8f     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+  255.255.255.255       ff-ff-ff-ff-ff-ff     static
+
+Interface: 172.21.0.1 --- 0x41
+  Internet Address      Physical Address      Type
+  172.21.15.255         ff-ff-ff-ff-ff-ff     static
+  224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  239.192.152.143       01-00-5e-40-98-8f     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+  255.255.255.255       ff-ff-ff-ff-ff-ff     static
+
+Interface: 172.19.0.1 --- 0x4f
+  Internet Address      Physical Address      Type
+  172.19.0.2                                  dynamic
+  172.19.0.3                                  static
+  224.0.0.22                                  static
+  224.0.0.251                                 static
+  224.0.0.252                                 static
+  239.255.255.250                             static
+
+Interface: 172.27.224.1 --- 0x53
+  Internet Address      Physical Address      Type
+  172.27.239.205        00-15-5d-da-d7-83     dynamic
+  172.27.239.255        ff-ff-ff-ff-ff-ff     static
+  224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+PS C:\Users\24102> ping 100.117.37.8
+
+Pinging 100.117.37.8 with 32 bytes of data:
+Reply from 100.117.37.8: bytes=32 time<1ms TTL=64
+Reply from 100.117.37.8: bytes=32 time<1ms TTL=64
+Reply from 100.117.37.8: bytes=32 time<1ms TTL=64
+Reply from 100.117.37.8: bytes=32 time<1ms TTL=64
+
+Ping statistics for 100.117.37.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+PS C:\Users\24102> arp -a
+
+Interface: 100.117.47.113 --- 0x10
+  Internet Address      Physical Address      Type
+  100.117.32.1          00-00-5e-00-01-23     dynamic
+  100.117.32.2          a8-f9-4b-ad-7c-80     dynamic
+  100.117.63.255        ff-ff-ff-ff-ff-ff     static
+  224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  224.0.0.252           01-00-5e-00-00-fc     static
+  239.192.152.143       01-00-5e-40-98-8f     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+  255.255.255.255       ff-ff-ff-ff-ff-ff     static
+
+Interface: 192.168.56.1 --- 0x15                                                                                          Internet Address      Physical Address      Type                                                                        192.168.56.255        ff-ff-ff-ff-ff-ff     static                                                                      224.0.0.22            01-00-5e-00-00-16     static                                                                      224.0.0.251           01-00-5e-00-00-fb     static                                                                      224.0.0.252           01-00-5e-00-00-fc     static                                                                      239.192.152.143       01-00-5e-40-98-8f     static                                                                      239.255.255.250       01-00-5e-7f-ff-fa     static                                                                      255.255.255.255       ff-ff-ff-ff-ff-ff     static                                                                                                                                                                                            Interface: 172.21.0.1 --- 0x41                                                                                            Internet Address      Physical Address      Type                                                                        172.21.15.255         ff-ff-ff-ff-ff-ff     static                                                                      224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  239.192.152.143       01-00-5e-40-98-8f     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+  255.255.255.255       ff-ff-ff-ff-ff-ff     static
+
+Interface: 172.19.0.1 --- 0x4f                                                                                            Internet Address      Physical Address      Type                                                                        172.19.0.2                                  dynamic                                                                     172.19.0.3                                  static                                                                      224.0.0.22                                  static                                                                      224.0.0.251                                 static                                                                      224.0.0.252                                 static                                                                      239.255.255.250                             static
+
+Interface: 172.27.224.1 --- 0x53
+  Internet Address      Physical Address      Type
+  172.27.239.205        00-15-5d-da-d7-83     dynamic
+  172.27.239.255        ff-ff-ff-ff-ff-ff     static
+  224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+PS C:\Users\24102> Test-NetConnection 100.117.37.8 -Port 2222
+ПРЕДУПРЕЖДЕНИЕ: TCP connect to (100.117.37.8 : 2222) failed
+ПРЕДУПРЕЖДЕНИЕ: Ping to 100.117.37.8 failed with status: DestinationHostUnreachable
+
+
+ComputerName           : 100.117.37.8
+RemoteAddress          : 100.117.37.8
+RemotePort             : 2222
+InterfaceAlias         : Беспроводная сеть
+SourceAddress          : 100.117.47.113
+PingSucceeded          : False
+PingReplyDetails (RTT) : 0 ms
+TcpTestSucceeded       : False
+
+
+
+PS C:\Users\24102> Test-NetConnection 100.117.37.8 -Port 2222
+ПРЕДУПРЕЖДЕНИЕ: TCP connect to (100.117.37.8 : 2222) failed
+ПРЕДУПРЕЖДЕНИЕ: Ping to 100.117.37.8 failed with status: DestinationHostUnreachable
+
+
+ComputerName           : 100.117.37.8
+RemoteAddress          : 100.117.37.8
+RemotePort             : 2222
+InterfaceAlias         : Беспроводная сеть
+SourceAddress          : 100.117.47.113
+PingSucceeded          : False
+PingReplyDetails (RTT) : 0 ms
+TcpTestSucceeded       : False
+
+
+
+PS C:\Users\24102> Find-NetRoute -RemoteIPAddress 100.117.37.8
+
+
+IPAddress         : 100.117.47.113
+InterfaceIndex    : 16
+InterfaceAlias    : Беспроводная сеть
+AddressFamily     : IPv4
+Type              : Unicast
+PrefixLength      : 19
+PrefixOrigin      : Dhcp
+SuffixOrigin      : Dhcp
+AddressState      : Preferred
+ValidLifetime     : 00:12:20
+PreferredLifetime : 00:12:20
+SkipAsSource      : False
+PolicyStore       : ActiveStore
+
+
+Caption            :
+Description        :
+ElementName        :
+InstanceID         : ;::8;;A8=<8:9;C55;@55:8:8:8:55;
+AdminDistance      :
+DestinationAddress :
+IsStatic           :
+RouteMetric        : 256
+TypeOfRoute        : 3
+AddressFamily      : IPv4
+CompartmentId      : 1
+DestinationPrefix  : 100.117.32.0/19
+InterfaceAlias     : Беспроводная сеть
+InterfaceIndex     : 16
+InterfaceMetric    : 45
+NextHop            : 0.0.0.0
+PreferredLifetime  : 10675199.02:48:05.4775807
+Protocol           : Local
+Publish            : No
+State              : Alive
+Store              : ActiveStore
+ValidLifetime      : 10675199.02:48:05.4775807
+PSComputerName     :
+ifIndex            : 16
+
+
+
+PS C:\Users\24102> Get-NetNeighbor -IPAddress 100.117.37.8
+
+ifIndex IPAddress                                          LinkLayerAddress      State       PolicyStore
+------- ---------                                          ----------------      -----       -----------
+16      100.117.37.8                                       00-00-00-00-00-00     Incomplete  ActiveStore
+
+
+PS C:\Users\24102> netsh wlan delete profile name="iPhone"
+Profile "iPhone" is deleted from interface "Беспроводная сеть".
+PS C:\Users\24102> ipconfig
+
+Windows IP Configuration
+
+
+Ethernet adapter vEthernet (Default Switch):
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::dd15:f85:b18a:7658%65
+   IPv4 Address. . . . . . . . . . . : 172.21.0.1
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . :
+
+Ethernet adapter vEthernet (WSL):
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::3f5f:5716:68dd:5a5a%83
+   IPv4 Address. . . . . . . . . . . : 172.27.224.1
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . :
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::9a0:533c:2cca:59d8%21                                                         IPv4 Address. . . . . . . . . . . : 192.168.56.1                                                                        Subnet Mask . . . . . . . . . . . : 255.255.255.0                                                                       Default Gateway . . . . . . . . . :                                                                                                                                                                                                          Unknown adapter OpenVPN TAP-Windows6:                                                                                                                                                                                                              Media State . . . . . . . . . . . : Media disconnected                                                                  Connection-specific DNS Suffix  . :                                                                                                                                                                                                          Unknown adapter OpenVPN Data Channel Offload:                                                                                                                                                                                                      Media State . . . . . . . . . . . : Media disconnected                                                                  Connection-specific DNS Suffix  . :                                                                                                                                                                                                          Wireless LAN adapter Подключение по локальной сети* 9:                                                                                                                                                                                             Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Wireless LAN adapter Подключение по локальной сети* 10:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+Wireless LAN adapter Беспроводная сеть:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::4bcf:9f65:ef06:7b6a%16
+   IPv4 Address. . . . . . . . . . . : 172.20.10.5
+   Subnet Mask . . . . . . . . . . . : 255.255.255.240
+   Default Gateway . . . . . . . . . : 172.20.10.1
+
+Ethernet adapter Сетевое подключение Bluetooth:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+PS C:\Users\24102> Test-NetConnect 172.20.10.2 -Port 2222
+Test-NetConnect : Имя "Test-NetConnect" не распознано как имя командлета, функции, файла сценария или выполняемой прогр
+аммы. Проверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ Test-NetConnect 172.20.10.2 -Port 2222
++ ~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Test-NetConnect:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\24102> Test-NetConnection 172.20.10.2 -Port 2222
+
+
+ComputerName     : 172.20.10.2
+RemoteAddress    : 172.20.10.2
+RemotePort       : 2222
+InterfaceAlias   : Беспроводная сеть
+SourceAddress    : 172.20.10.5
+TcpTestSucceeded : True
+
+
+
+PS C:\Users\24102> ssh -i "$HOME/.ssh/lab2_25519" -p 2222 lab@172.20.10.2
+The authenticity of host '[172.20.10.2]:2222 ([172.20.10.2]:2222)' can't be established.
+ED25519 key fingerprint is SHA256:reV/cCGaKrYUOuKg4LsrLxJ4ejlhj0tzFGeudwtrBDs.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '[172.20.10.2]:2222' (ED25519) to the list of known hosts.
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+lab@73e951af3015:~$ whoiam
+-bash: whoiam: command not found
+lab@73e951af3015:~$ whoami
+lab
+lab@73e951af3015:~$ hostname
+73e951af3015
+lab@73e951af3015:~$ pwd
+/home/lab
+lab@73e951af3015docker logs node-b
+-bash: docker: command not found
+lab@73e951af3015:~$ docker logs node-b
+-bash: docker: command not found
+lab@73e951af3015:~$ exit
+logout
+Connection to 172.20.10.2 closed.
+PS C:\Users\24102> docker logs node-b
+SSH host fingerprint (compare it on the client before accepting):
+256 SHA256:u4Arjqr9fbCNNlJQA5Y/38X1ZfgYxg0Eo51NZRKrYzo root@90152a9cc60c (ED25519)
+SSH login: lab. The container owner must manually install the partner public key in /home/lab/.ssh/authorized_keys and set ownership and permissions.
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+Connection from 172.17.0.1 port 37226 on 172.17.0.2 port 22 rdomain ""
+Timeout before authentication for connection from 172.17.0.1 to 172.17.0.2, pid = 42
+srclimit_penalise: ipv4: new 172.17.0.1/32 deferred penalty of 10 seconds for penalty: exceeded LoginGraceTime
+PS C:\Users\24102> cd "C:\Users\24102\avs_lab2"
+PS C:\Users\24102\avs_lab2> ls
+
+
+    Каталог: C:\Users\24102\avs_lab2
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        03.12.2026     21:00                node_a
+d-----        03.12.2026     21:00                node_b
+-a----        03.12.2026     21:00             18 .gitattributes
+-a----        03.12.2026     21:00            161 .gitignore
+-a----        03.12.2026     21:00          30383 README.md
+
+
+PS C:\Users\24102\avs_lab2> scp -P 2222 -i "C:\Users\24102\.ssh\lab2_25519" node_a/client.py lab@172.20.10.2:/app/
+client.py                                                                             100% 2915   123.8KB/s   00:00
+PS C:\Users\24102\avs_lab2> scp -P 2222 -i "$HOME/.ssh/lab2_25519" node_a/data/digits.npz lab@172.20.10.2:/home/DATA/
+digits.npz                                                                            100%  139KB 779.9KB/s   00:00
+PS C:\Users\24102\avs_lab2> ssh -i "$HOME/.ssh/lab2_25519" -p 2222 lab@172.20.10.2
+Last login: Thu Dec 10 02:29:47 2026 from 172.17.0.1
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+lab@73e951af3015:~$ ls -lh /app/
+total 4.0K
+-rw-r--r-- 1 lab lab 2.9K Dec 10 02:50 client.py
+lab@73e951af3015:~$ ls -lh /home/DATA/
+total 140K
+-rw-r--r-- 1 lab lab 139K Dec 10 02:52 digits.npz
+lab@73e951af3015:~$ curl -i --conection-timeout 5 http://172.20.10.5:5051/health
+curl: option --conection-timeout: is unknown
+curl: try 'curl --help' or 'curl --manual' for more information
+lab@73e951af3015:~$ curl -i --connect-timout 5 http://172.20.10.5:5051/health
+curl: option --connect-timout: is unknown
+curl: try 'curl --help' or 'curl --manual' for more information
+lab@73e951af3015:~$ curl -i --connect-timeout 5 http://172.20.10.5:5051/health
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 02:57:39 GMT
+Content-Type: application/json
+Content-Length: 32
+Connection: close
+
+{"role":"worker","status":"ok"}
+lab@73e951af3015:~$ curl -i --conect-timeout 5 http://172.20.10.5:5051/health
+curl: option --conect-timeout: is unknown
+curl: try 'curl --help' or 'curl --manual' for more information
+lab@73e951af3015:~$ curl -i connect-timeout 5 http://172.20.10.5:5051/health
+curl: (6) Could not resolve host: connect-timeout
+curl: (7) Failed to connect to 0.0.0.5 port 80 after 10 ms: Could not connect to server
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:00:13 GMT
+Content-Type: application/json
+Content-Length: 32
+Connection: close
+
+{"role":"worker","status":"ok"}
+lab@73e951af3015:~$ curl -i --connect-timeout 5 http://172.20.10.5:5051/health
+curl: (52) Empty reply from server
+lab@73e951af3015:~$ whoami
+lab
+lab@73e951af3015:~$ curl -i --connect-timeout 5 http://172.20.10.5:5051/health
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:05:37 GMT
+Content-Type: application/json
+Content-Length: 32
+Connection: close
+
+{"role":"worker","status":"ok"}
+lab@73e951af3015:~$ python /app/client.py --worker-url http://172.20.10.5:5051
+Sending /home/DATA/digits.npz to http://172.20.10.5:5051
+{
+  "accuracy": 0.8564,
+  "features": 64,
+  "status": "success",
+  "test_rows": 1797,
+  "train_rows": 3823
+}
+Received 1797 predictions. Saved to /home/RESULTS/result.json
+lab@73e951af3015:~$ curl -i http://172.20.10.5:5051/unknown
+HTTP/1.1 404 NOT FOUND
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:09:10 GMT
+Content-Type: application/json
+Content-Length: 152
+Connection: close
+
+{"message":"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.","status":"error"}
+lab@73e951af3015:~$ curl -i -X GET http://172.20.10.5:5051/process
+HTTP/1.1 405 METHOD NOT ALLOWED
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:09:41 GMT
+Content-Type: application/json
+Content-Length: 80
+Connection: close
+
+{"message":"The method is not allowed for the requested URL.","status":"error"}
+lab@73e951af3015:~$ curl -i -X POST -H "Content-Type: text/plain" -d "hello" http://172.20.10.5:5051/process
+HTTP/1.1 415 UNSUPPORTED MEDIA TYPE
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:10:52 GMT
+Content-Type: application/json
+Content-Length: 78
+Connection: close
+
+{"message":"Send the NPZ file as application/octet-stream.","status":"error"}
+lab@73e951af3015:~$ curl -i --connect-timeout 5 http://172.20.10.5:5051/health
+curl: (52) Empty reply from server
+lab@73e951af3015:~$ whoami
+lab
+lab@73e951af3015:~$ hostname
+73e951af3015
+lab@73e951af3015:~$ curl -i --connect-timout 5 http://172.20.10.5:5051/health
+curl: option --connect-timout: is unknown
+curl: try 'curl --help' or 'curl --manual' for more information
+lab@73e951af3015:~$ curl -i --connect-timeout 5 http://172.20.10.5:5051/health
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:19:05 GMT
+Content-Type: application/json
+Content-Length: 32
+Connection: close
+
+{"role":"worker","status":"ok"}
+lab@73e951af3015:~$ python /app/client.py --worker-url http://172.20.10.5:5051
+Sending /home/DATA/digits.npz to http://172.20.10.5:5051
+{
+  "accuracy": 0.8564,
+  "features": 64,
+  "status": "success",
+  "test_rows": 1797,
+  "train_rows": 3823
+}
+Received 1797 predictions. Saved to /home/RESULTS/result.json
+lab@73e951af3015:~$ exit
+logout
+Connection to 172.20.10.2 closed.
+PS C:\Users\24102\avs_lab2> scp -P 2222 -i "$HOME/.ssh/lab2_25519" lab@172.20.10.2:/home/RESULTS/result.json .
+result.json                                                                           100%  138KB  55.9KB/s   00:02
+PS C:\Users\24102\avs_lab2> Get-Item result.json
+
+
+    Каталог: C:\Users\24102\avs_lab2
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        10.12.2026      6:21         140985 result.json
+
+
+PS C:\Users\24102\avs_lab2> curl -i http://172.20.10.5:5051/unknown
+
+Командлет Invoke-WebRequest в конвейере команд в позиции 1
+Укажите значения для следующих параметров:
+Uri:
+PS C:\Users\24102\avs_lab2> ssh -i "$HOME/.ssh/lab2_25519" -p 2222 lab@172.20.10.2
+Last login: Thu Dec 10 02:53:18 2026 from 172.17.0.1
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+lab@73e951af3015:~$ curl -i http://172.20.10.5:5051/unknown
+HTTP/1.1 404 NOT FOUND
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:28:35 GMT
+Content-Type: application/json
+Content-Length: 152
+Connection: close
+
+{"message":"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.","status":"error"}
+lab@73e951af3015:~$ curl -i -X GET http://172.20.10.5:5051/process
+HTTP/1.1 405 METHOD NOT ALLOWED
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:28:41 GMT
+Content-Type: application/json
+Content-Length: 80
+Connection: close
+
+{"message":"The method is not allowed for the requested URL.","status":"error"}
+lab@73e951af3015:~$ curl -i -X POST -H "Content-Type: text/plain" -d "hello" http://172.20.10.5:5051/process
+HTTP/1.1 415 UNSUPPORTED MEDIA TYPE
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 10 Dec 2026 03:28:46 GMT
+Content-Type: application/json
+Content-Length: 78
+Connection: close
+
+{"message":"Send the NPZ file as application/octet-stream.","status":"error"}
+lab@73e951af3015j
+-bash: j: command not found
+lab@73e951af3015:~$ docker stop node-b
+-bash: docker: command not found
+lab@73e951af3015:~$ exit
+logout
+Connection to 172.20.10.2 closed.
+PS C:\Users\24102\avs_lab2> docker stop node-b
+node-b
+PS C:\Users\24102\avs_lab2> docker rm node-b
+node-b
+PS C:\Users\24102\avs_lab2> docker ps -a
+CONTAINER ID   IMAGE                                         COMMAND                  CREATED        STATUS                    PORTS     NAMES
+386fbd0962c1   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago   Exited (255) 6 days ago             pedantic_cohen
+2fbff9fdb4b4   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago   Exited (0) 2 months ago             vibrant_hoover
+533b20d53904   mcr.microsoft.com/devcontainers/base:trixie   "/bin/sh -c 'echo Co…"   2 months ago   Exited (0) 2 months ago             peaceful_shtern
+PS C:\Users\24102\avs_lab2> docker volume ls
+DRIVER    VOLUME NAME
+local     debian
+local     debian-2
+local     debian-3
+local     lab-b-app
+local     lab-b-ssh
+local     vscode
+PS C:\Users\24102\avs_lab2>
